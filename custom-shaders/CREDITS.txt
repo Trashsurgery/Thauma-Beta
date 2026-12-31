@@ -1,0 +1,264 @@
+Thauma custom shaders: credits
+==============================
+
+thauma-glass-ripple.fs and thauma-tile-turn.fs were written for Thauma (MIT, see LICENSE).
+Every other file here was copied from the project named under it and keeps its author's
+header. Each project's licence is in full in THIRD-PARTY-LICENSES.txt. Files without a notice
+of their own carry a one-line credit just below their ISF header.
+
+Analog Glitch 9.fs
+    Author: ProjectileObjects
+    Project: ProjectileObjects MiscISFShaders (https://github.com/ProjectileObjects/MiscISFShaders), MIT
+
+Auto Levels.fs (with Auto Levels.vs)
+    Author: Carter Rosenberg
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+    Changed for Thauma: Adapt Rate stops at 0.98, the stretch is limited to 5x and the result kept at or above 0.
+
+Chroma Desaturation Mask.fs
+    Author: VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+    Changed for Thauma: inputs reordered.
+
+Circular Screen.fs
+    Author: VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+    Changed for Thauma: the picture is kept between 0 and 1.
+
+Color Replacement.fs
+    Author: VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+    Changed for Thauma: inputs reordered; Threshold starts at 0.7; tolerances start wide and the key colour starts mid blue-violet, so the default changes the picture.
+
+Cube Map 2.fs
+    Author: ProjectileObjects // VIDVOX
+    Project: ProjectileObjects MiscISFShaders (https://github.com/ProjectileObjects/MiscISFShaders), MIT
+
+CV Edge Flow Pixel Sort.fs
+    Author: by daito / Codex
+    Project: daitomanabe isf-shaders-for-vj (https://github.com/daitomanabe/isf-shaders-for-vj), MIT
+
+CV Flow Divergence Crack.fs
+    Author: by daito / Codex
+    Project: daitomanabe isf-shaders-for-vj (https://github.com/daitomanabe/isf-shaders-for-vj), MIT
+
+CV Flow Smear.fs
+    Author: by daito / Codex
+    Project: daitomanabe isf-shaders-for-vj (https://github.com/daitomanabe/isf-shaders-for-vj), MIT
+
+CV Motion Freeze Shards.fs
+    Author: by daito / Codex
+    Project: daitomanabe isf-shaders-for-vj (https://github.com/daitomanabe/isf-shaders-for-vj), MIT
+
+CV Motion RGB Tear.fs
+    Author: by daito / Codex
+    Project: daitomanabe isf-shaders-for-vj (https://github.com/daitomanabe/isf-shaders-for-vj), MIT
+
+CV Optical Feedback Tunnel.fs
+    Author: by daito / Codex
+    Project: daitomanabe isf-shaders-for-vj (https://github.com/daitomanabe/isf-shaders-for-vj), MIT
+
+CV Optical Feedback Tunnel - Time Corrected.fs
+    Derived from CV Optical Feedback Tunnel.fs by daito / Codex
+    Project: daitomanabe isf-shaders-for-vj (https://github.com/daitomanabe/isf-shaders-for-vj), MIT
+    Thauma modification, 21 October 2026: elapsed-time compensation referenced to 120 FPS.
+
+CV Saliency Warp.fs
+    Author: by daito / Codex
+    Project: daitomanabe isf-shaders-for-vj (https://github.com/daitomanabe/isf-shaders-for-vj), MIT
+
+CV Temporal Variance Glitch.fs
+    Author: by daito / Codex
+    Project: daitomanabe isf-shaders-for-vj (https://github.com/daitomanabe/isf-shaders-for-vj), MIT
+    Changed for Thauma: blink slowed from 20 to 2 steps a second and off by default; block slip glides at 2 steps a second; Threshold 0.1, Variance Gain 6, Pixel Size stops at 24; a reserved word renamed.
+
+CV Vector Block Mosh.fs
+    Author: by daito / Codex
+    Project: daitomanabe isf-shaders-for-vj (https://github.com/daitomanabe/isf-shaders-for-vj), MIT
+
+Diagonalize.fs
+    Author: by VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+Dilate.fs
+    Author: VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+    Changed for Thauma: Intensity starts at 0.6; bright parts now grow (they were the ones that shrank).
+
+Disco Spinner.fs
+    Author: ProjectileObjects
+    Project: ProjectileObjects MiscISFShaders (https://github.com/ProjectileObjects/MiscISFShaders), MIT
+
+Edge Blowout.fs
+    Author: VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+Edge Distort.fs
+    Author: VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+Erode.fs
+    Author: VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+    Changed for Thauma: Intensity starts at 0.6; dark parts now grow (they were the ones that shrank).
+
+FastMosh.fs (with FastMosh.vs)
+    Author: by VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+Glitch Shifter.fs
+    Author: by VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+Gn  Pixort.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: description and control names translated to English
+
+Gn Broke in Bad.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: description and control names translated to English
+
+Gn Brutalist Crush.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: description and control names translated to English
+
+Gn FlowMap 1.0.0.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: translated to English; Persistence stops at 0.98.
+
+Gn Glitch Control.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: translated to English, four main inputs first, Enable Displacement starts on.
+
+Gn Glitch FlowMap.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: translated to English; four main inputs first; Persistence stops at 0.98, Block size at 20.
+
+Gn Modulation Synth.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: description and control names translated to English
+
+Gn Pixel Melt.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: description and control names translated to English
+
+Gn Pixel Repeat.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: description and control names translated to English
+
+Gn Q-Smear Noise.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: description and control names translated to English
+
+Gn Signal Trinity.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: translated to English.
+
+Gn Slit-scan.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: description and control names translated to English
+
+Gn Topo Scan.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: description and control names translated to English
+
+Gn Vandalizer.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: description and control names translated to English
+
+Gn Vasulkas FX.fs
+    Author: Gnomalab
+    Project: Gnomalab VDMX-ISF-Effects-Suite (https://github.com/Gnomalab/VDMX-ISF-Effects-Suite), MIT
+    Changed for Thauma: description and control names translated to English
+
+Interlace Mirror.fs
+    Author: by Carter Rosenberg
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+JPEG Block Corruption.fs
+    Author: by VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+Key Frame Artifacts.fs
+    Author: by zoidberg
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+Lens Flare.fs (with Lens Flare.vs)
+    Author: VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+    Uses John Chapman's public article on pseudo lens flares as a guide (a method, not code). Changed for Thauma: inputs reordered.
+
+Line Screen.fs
+    Author: VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+    Changed for Thauma: the picture is kept between 0 and 1.
+
+Meta Image.fs
+    Author: Toneburst
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+Motion Heat Map.fs
+    Author: VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+    Changed for Thauma: Gain runs 0 to 8 and starts at 4; Threshold starts at 0.05.
+
+Old Film.fs
+    Author: ProjectileObjects / VIDVOX
+    Project: ProjectileObjects MiscISFShaders (https://github.com/ProjectileObjects/MiscISFShaders), MIT
+
+Poly Glitch.fs
+    Author: VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+Sorting Smear.fs (with Sorting Smear.vs)
+    Author: by VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+Sphere Map.fs
+    Author: VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+Stylize Glitch.fs
+    Author: VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+    Also contains: the 8x8 dither from glsl-dither by Hugh Kennedy (https://github.com/hughsk/glsl-dither), MIT
+
+Texture_Displace.fs
+    Author: ProjectileObjects
+    Project: ProjectileObjects MiscISFShaders (https://github.com/ProjectileObjects/MiscISFShaders), MIT
+
+Triangle Mosaic.fs
+    Author: by VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+Vertical Tearing.fs
+    Author: by VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+Video Snake.fs
+    Author: by VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+Waveform Displace.fs
+    Author: icalvin102
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+    Changed for Thauma: Detail X and Detail Y start at 0.05, not 0. A slow resting ripple under the sound, so the picture moves in silence too.
+
+Y-C Time Blur.fs
+    Author: VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+    Changed for Thauma: colour conversion replaced by the textbook YIQ matrices; Chroma Feedback starts at 0.9.

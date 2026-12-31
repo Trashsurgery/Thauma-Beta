@@ -1,0 +1,119 @@
+Thauma look fade transitions: credits
+=====================================
+
+thauma-dissolve.fs, the fifteen grime transitions listed in GRIME-GUIDE.md,
+and the horror transitions listed in HORROR-GUIDE.md
+were written for Thauma (MIT, see LICENSE). The other .fs files here were copied
+from benoitlahoz/isf-transitions, which converted gl-transitions to ISF. Each keeps
+its author and licence line. The MIT licence is in full in THIRD-PARTY-LICENSES.txt.
+
+ButterflyWaveScrawler.fs
+    Author: mandubian (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+colorphase.fs
+    Author: gre (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+CrazyParametricFun.fs
+    Author: mandubian (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+directionalwarp.fs
+    Author: pschroen (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+DreamyZoom.fs
+    Author: Zeh Fernando (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+fadecolor.fs
+    Author: gre (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+FilmBurn.fs
+    Author: Anastasia Dunbar (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+GlitchMemories.fs
+    Author: Gunnar Roth (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+heart.fs
+    Author: gre (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+kaleidoscope.fs
+    Author: nwoeanhinnogaehr (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+LinearBlur.fs
+    Author: gre (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+luminance_melt.fs
+    Author: 0gust1, Ian McEwan, Ashima Arts. (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Also contains: simplex noise from webgl-noise (https://github.com/stegu/webgl-noise), MIT
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+mosaic_transition.fs
+    Author: YueDev (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+    Changed for Thauma: mosaicNum starts at 20 (was 10).
+
+Overexposure.fs
+    Author: Ben Zhang (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+powerKaleido.fs
+    Author: Boundless (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+ripple.fs
+    Author: gre (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+Rolls.fs
+    Author: Mark Craig (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+RotateScaleVanish.fs
+    Author: Mark Craig (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+static_wipe.fs
+    Author: Ben Lucas (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+StaticFade.fs
+    Author: Ben Lucas (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+swap.fs
+    Author: gre (gl-transitions, https://github.com/gl-transitions/gl-transitions)
+    Licence: MIT, as written in the file
+    Converted to ISF by Benoît Lahoz: isf-transitions (https://github.com/benoitlahoz/isf-transitions), MIT
+
+Thirty Thauma Intense variants (thauma-*-intense.fs)
+    Original procedural shaders written for Thauma, MIT; see LICENSE.
+    See INTENSE-GUIDE.md for the individual review and enhanced design.

@@ -1,0 +1,81 @@
+Thauma: credits
+===============
+
+Thauma's own code, shaders, looks and documents are by Athron (MIT, see LICENSE). This file
+names, in plain words, every piece of other people's work that Thauma uses or learned from,
+and where its licence is. The full text of every licence is in THIRD-PARTY-LICENSES.txt.
+Shader packs that ship as whole files keep their authors' headers and have a CREDITS.txt of
+their own in their folder (custom-shaders/, shape-shaders/, transitions/, testdata/isf-tests/).
+
+Libraries linked into Thauma
+----------------------------
+GLFW (window and input), zlib/libpng licence
+GLEW (OpenGL loading), modified BSD, MIT and Khronos licences
+Spout2 (sharing the picture with other programs), BSD 2-Clause
+Syphon Framework (the Mac build's picture sharing, in place of Spout2), BSD 3-Clause
+nlohmann/json (reading and writing looks and settings), MIT
+RtMidi (MIDI), MIT-style licence
+MinGW-w64 winpthreads and the GCC runtime, their own permissive licences (texts in the licence file)
+Dear ImGui (the control panel), MIT
+Quicksand font, SIL Open Font Licence (Fonts/OFL.txt)
+Inter and JetBrains Mono (the new UI's lettering and numbers), SIL Open Font Licence (Fonts/OFL-Inter.txt,
+    Fonts/OFL-JetBrainsMono.txt)
+Tabler Icons by Paweł Kuna (the panel's tool icons: copy, paste, swap and the like), MIT; 38 of them
+    are built into the exe, the cut and its licence in third_party/tabler-icons/
+IBM Plex Mono and IBM Plex Sans Condensed (Linotype's letters, and the panel's lettering beside Inter), SIL Open Font
+    Licence (Fonts/OFL-IBMPlexMono.txt, Fonts/OFL-IBMPlexSansCondensed.txt)
+FFmpeg (reading video files), LGPL 2.1 or later, built without any GPL parts; its source is in FFmpeg/source
+
+Maths and ideas inside Thauma's built-in effects
+------------------------------------------------
+Each borrowed function carries a one-line credit in the shader above it.
+Rush, Whirl, Grade: pixi-filters (zoom-blur, twist, adjustment), MIT
+Strata: rasterwarp (colorize banding), MIT
+Veil, Tilt: glsl-fast-gaussian-blur (13-tap Gaussian weights), MIT
+Phosphor: crt-lottes (public domain), crt-hyllian (MIT) and crt-geom-mini (MIT) from the libretro
+    glsl-shaders collection, permissive files only
+Nitrate: pixi-filters old-film (MIT); film_noise from libretro glsl-shaders (public domain)
+Dropout: ntsc-rs (MIT); tiny_ntsc from libretro glsl-shaders (MIT)
+Judder, Scramble: KinoGlitch by Keijiro Takahashi (MIT); Kino by Keijiro Takahashi (Unlicense)
+Lance, Inkwash, Shear, Hone: Kino by Keijiro Takahashi (Unlicense)
+Shafts: WebGL-Fluid-Simulation by Pavel Dobryakov (sun rays), MIT
+Tincture, Swish, Pebble: pixi-filters (color-map, radial-blur, motion-blur, shockwave), MIT
+Mire: KinoDatamosh by Keijiro Takahashi, MIT as its file headers state
+Spyhole, Dolly: Stoatworks Labs (Porthole, Vertigo), MIT
+Micro, Yoke, Loader, Squash: Stoatworks Labs (NESolume, (re)gauss, pilot, Compander), MIT; Micro's
+    fixed palettes are NESolume's palette tables
+Vessel, Tumbler: ideas after Vidvox ISF-Files (Circle Warp, Triangle Warp, Triple Rotate), MIT;
+    Thauma's own shaders, no code taken
+Marquee: ideas after Tinsel by Stoatworks Labs, MIT
+Oilwheel: ideas after Flenser (its lamp half) by Stoatworks Labs, MIT
+Shutter: maths after readout by Stoatworks Labs, MIT
+
+Maths inside Thauma's sound analysis and controls
+------------------------------------------------
+Sharp kick, Snare and Hats: the hit finding of krotala-core (Athron's Krotala project), MIT
+Listen (the tempo by ear): the tempo finding of krotala-core, MIT
+Follow Krotala: the OSC contract of krotala-core, MIT; receiver implemented in Thauma
+XY pad puck (src/xy_pad.cpp): ported from krotala-core, MIT, Copyright (c) 2026 Athron
+Only the MIT core is used; none of Krotala's GPL app code. One complete notice covers these uses.
+
+Shader packs that ship as whole files
+-------------------------------------
+Each file keeps its author's header; the folder's CREDITS.txt names the author and project of
+every file, and the project's licence is in full in THIRD-PARTY-LICENSES.txt.
+custom-shaders/ (57 effect shaders by others, 2 of Thauma's own): Vidvox ISF-Files (MIT),
+    Gnomalab VDMX-ISF-Effects-Suite (MIT), daitomanabe isf-shaders-for-vj (MIT),
+    ProjectileObjects MiscISFShaders (MIT)
+shape-shaders/ (7 shape shaders): Vidvox ISF-Files (MIT), ProjectileObjects MiscISFShaders (MIT),
+    darosh px-stream (MIT; px-stream is dual MIT or CC BY 4.0, and Thauma takes the MIT choice)
+transitions/ (the look fade pictures): 21 files from benoitlahoz isf-transitions (MIT), each
+    naming its gl-transitions author; the rest were written for Thauma
+
+Pieces carried inside shipped shaders
+-------------------------------------
+webgl-noise (simplex noise inside two shader-pack files), MIT, Ashima Arts and Stefan Gustavson
+glsl-dither (an 8x8 dither inside one shader-pack file), MIT
+
+Thanks and inspiration
+----------------------
+README.txt lists the open-source projects and papers Thauma learned ideas from without taking
+their code. The names above belong to their owners; none of them made or endorse Thauma.

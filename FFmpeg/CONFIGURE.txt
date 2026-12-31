@@ -1,0 +1,4 @@
+FFmpeg 9.0.2, built for Thauma
+configure --prefix=<install folder> --target-os=mingw32 --arch=x86_64 --enable-shared --disable-static --disable-programs --disable-doc --disable-autodetect --enable-w32threads --disable-avdevice --disable-avfilter --disable-swresample --disable-network --disable-protocols --enable-protocol=file --disable-debug --enable-stripping --extra-ldflags=-static-libgcc --extra-libs=-l:libwinpthread.a --extra-cflags=-ffile-prefix-map=<source folder>=ffmpeg-source --extra-cflags=-ffile-prefix-map=<source folder>=ffmpeg-source --extra-cflags=-ffile-prefix-map=<build folder>=ffmpeg-build --extra-cflags=-ffile-prefix-map=<build folder>=ffmpeg-build
+
+License: LGPL version 2.1 or later

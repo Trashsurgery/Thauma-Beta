@@ -1,0 +1,38 @@
+Thauma shape shaders: credits
+=============================
+
+Shaders here draw a picture of their own and never read the picture they are given, so they
+are shapes, not effects (Athron, 18 Oct: "All FX must apply an effect, not just generate a
+image"). A shape set to the Shader type runs one of them. Every file was copied from the
+project named under it and keeps its author's header; files without a notice of their own
+carry a one-line credit just below their ISF header. Each project's licence is in full in
+THIRD-PARTY-LICENSES.txt.
+
+Grid Warp.fs
+    Author: by VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+LaserCircle v3.fs
+    Author: Cornelius // ProjectileObjects
+    Project: ProjectileObjects MiscISFShaders (https://github.com/ProjectileObjects/MiscISFShaders), MIT
+
+Ridgelines.fs
+    Author: by VIDVOX (simplex by Ashima Arts / Stefan Gustavson)
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+    Also contains: simplex noise from webgl-noise (https://github.com/stegu/webgl-noise), MIT
+
+Worley Cells.fs
+    Author: by VIDVOX
+    Project: Vidvox ISF-Files (https://github.com/Vidvox/ISF-Files), MIT
+
+X.2 XYC.fs
+    Author: by darosh
+    Project: darosh px-stream (https://github.com/darosh/px-stream), MIT
+
+X.4 XYE Simple.fs
+    Author: by darosh
+    Project: darosh px-stream (https://github.com/darosh/px-stream), MIT
+
+X.6 Curve Ink Scope.fs
+    Author: by darosh
+    Project: darosh px-stream (https://github.com/darosh/px-stream), MIT

@@ -1,0 +1,302 @@
+{
+  "thauma_format": 1,
+  "kind": "library",
+  "looks": [
+    {
+      "file": "acidburn",
+      "place": "AcidBurn",
+      "name": "AcidBurn",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "acidooze",
+      "place": "[AR] AudioSludge",
+      "name": "[AR] AudioSludge",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "acidtar",
+      "place": "AcidTar",
+      "name": "AcidTar",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "ar-audiosludge-3",
+      "place": "[AR] AudioSludge 3",
+      "name": "[AR] AudioSludge 3",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "audioreative",
+      "place": "aUDIOREAtive",
+      "name": "aUDIOREAtive",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "badgod",
+      "place": "BadGod",
+      "name": "BadGod",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "badgod2",
+      "place": "Badgod2",
+      "name": "Badgod2",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "beautymonster",
+      "place": "Beautymonster",
+      "name": "Beautymonster",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "chaos-embryo",
+      "place": "Breathing",
+      "name": "Breathing",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "composition-1",
+      "place": "NeonLineDreams",
+      "name": "NeonLineDreams",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "glitchgodangry",
+      "place": "GlitchGodTurbulent",
+      "name": "GlitchGodTurbulent",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "goddamnthat-scrazy",
+      "place": "ShatteredCrtRealms",
+      "name": "ShatteredCrtRealms",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "googod",
+      "place": "GooGod",
+      "name": "GooGod",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "ketagod",
+      "place": "KetaRealm",
+      "name": "KetaRealm",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "lotsoflines",
+      "place": "Neon Ripples",
+      "name": "Neon Ripples",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "magicbubblebath-time-corrected",
+      "place": "Magic Bubble Bath",
+      "name": "Magic Bubble Bath",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "meltyourfaceoff",
+      "place": "[AR] MELTYPILLARS2",
+      "name": "[AR] MELTYPILLARS2",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "meltyourorboff",
+      "place": "[AR] MELTYPILLARS",
+      "name": "[AR] MELTYPILLARS",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "neon-static-whirl",
+      "place": "Neon Static Whirl",
+      "name": "Neon Static Whirl",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "oilgod",
+      "place": "[Ar] OilPaintGod2",
+      "name": "[Ar] OilPaintGod2",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "oilgoddance",
+      "place": "[AR] OilPaintGod",
+      "name": "[AR] OilPaintGod",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "pinkboss",
+      "place": "SaturdayMorningVisuals",
+      "name": "SaturdayMorningVisuals",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "pinkglass",
+      "place": "LivingPinkGlass",
+      "name": "LivingPinkGlass",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "rainbowdeath",
+      "place": "FireForm",
+      "name": "FireForm",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "rainbowdmt",
+      "place": "YouSmokedWhat-",
+      "name": "YouSmokedWhat?",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "savethisbeforecrash",
+      "place": "DiscoLiquid",
+      "name": "DiscoLiquid",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "shatteracidttar",
+      "place": "shatteracidttar",
+      "name": "shatteracidttar",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "shattertaracid",
+      "place": "ShatterTarAcid",
+      "name": "ShatterTarAcid",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "squarehorns",
+      "place": "Squarehorns",
+      "name": "Squarehorns",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "tunnelwires",
+      "place": "[AR] ShatterPipeRealms",
+      "name": "[AR] ShatterPipeRealms",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "unborn-self",
+      "place": "Unborn self",
+      "name": "Unborn self",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "warpport",
+      "place": "DeepOilFractal",
+      "name": "DeepOilFractal",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "warpspace",
+      "place": "Warpspace",
+      "name": "Warpspace",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "warpypastels",
+      "place": "WarpyPastels",
+      "name": "WarpyPastels",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "wavespace2",
+      "place": "RainbowSpaceWaves",
+      "name": "RainbowSpaceWaves",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "wavypipe",
+      "place": "[AR] WavyPipes",
+      "name": "[AR] WavyPipes",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    },
+    {
+      "file": "woahwavy",
+      "place": "[AR] WavyWindows",
+      "name": "[AR] WavyWindows",
+      "favourite": false,
+      "hidden": false,
+      "fade_seconds": null
+    }
+  ]
+}
