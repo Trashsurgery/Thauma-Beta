@@ -12,15 +12,17 @@ void macCoverScreen(void* window, bool cover) {
         const NSInteger above = NSMainMenuWindowLevel + 1;
         // Alone on its screen it goes above the menu bar, which then stays away whichever program is in front.
         // Beside another Thauma window (one screen only) it stays at the usual level, so the panel can come in front.
-        bool alone = true;
-        for (NSWindow* other in NSApp.windows)
-            if (other != picture && other.visible && other.level != above && other.screen == picture.screen) alone = false;
+        bool alone = true, covered = cover;
+        for (NSWindow* other in NSApp.windows) {
+            if (other == picture || !other.visible || !other.screen) continue;
+            const bool covers = other.styleMask == NSWindowStyleMaskBorderless && NSEqualRects(other.frame, other.screen.frame);
+            if (covers) covered = true;
+            else if (other.screen == picture.screen) alone = false;
+        }
+        NSApp.presentationOptions = covered ? NSApplicationPresentationAutoHideMenuBar | NSApplicationPresentationAutoHideDock
+                                            : NSApplicationPresentationDefault;
         picture.level = cover && alone ? above : NSNormalWindowLevel;
-        static NSHashTable* const covering = [NSHashTable weakObjectsHashTable];
-        if (cover) [covering addObject:picture];
-        else [covering removeObject:picture];
-        NSApp.presentationOptions = covering.allObjects.count ? NSApplicationPresentationAutoHideMenuBar | NSApplicationPresentationAutoHideDock
-                                                              : NSApplicationPresentationDefault;
+        if (cover && picture.screen) [picture setFrame:picture.screen.frame display:YES];
     }
 }
 
@@ -38,11 +40,12 @@ static bool report(GLFWwindow* w, const char* what) {
     printf("%s: %dx%d at %d,%d on a %dx%d screen, level %ld: %s\n", what, a, b, x, y, m->width, m->height, (long)((NSWindow*)glfwGetCocoaWindow(w)).level, ok ? "covers" : "does NOT cover"); return ok;
 }
 int main() {
+    setvbuf(stdout, nullptr, _IONBF, 0);
     glfwInit(); const GLFWvidmode* m = glfwGetVideoMode(glfwGetPrimaryMonitor()); const int W = m->width, H = m->height; bool good = true;
     GLFWwindow* w = make("old", 200, 150);
     glfwSetWindowAttrib(w, GLFW_DECORATED, GLFW_FALSE); glfwSetWindowPos(w, 0, 0); glfwSetWindowSize(w, W, H); report(w, "1-as-published"); glfwDestroyWindow(w);
     w = make("new", 200, 150);
-    auto cover = [&] { glfwSetWindowPos(w, 0, 0); glfwSetWindowSize(w, W, H); macCoverScreen(glfwGetCocoaWindow(w), true); glfwSetWindowPos(w, 0, 0); };
+    auto cover = [&] { glfwSetWindowPos(w, 0, 0); glfwSetWindowSize(w, W, H); macCoverScreen(glfwGetCocoaWindow(w), true); };
     glfwSetWindowAttrib(w, GLFW_DECORATED, GLFW_FALSE); cover(); good &= report(w, "2-fixed-alone");
     macCoverScreen(glfwGetCocoaWindow(w), false); glfwSetWindowAttrib(w, GLFW_DECORATED, GLFW_TRUE); glfwSetWindowSize(w, 480, 270); glfwSetWindowPos(w, 200, 150); settle();
     int x, y, a, b; glfwGetWindowPos(w, &x, &y); glfwGetWindowSize(w, &a, &b); const bool back = x == 200 && y == 150 && a == 480 && b == 270; good &= back;
