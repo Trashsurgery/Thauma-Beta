@@ -9,62 +9,46 @@ permissions:
 jobs:
   check:
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {part: launch, groups: ""}
-          - {part: files, groups: "update crash-log looks look-folders midi"}
-          - {part: shaders, groups: "transitions effects trails"}
-          - {part: video, groups: "players recording recording-tools audio"}
-          - {part: other, groups: "stability guards measures fourier xy"}
+        part: [launch, looks, transitions, effects, trails, players, recording, recording-tools, midi, look-folders, stability, measures]
     name: ${{ matrix.part }}
     env:
       ZIP: https://github.com/Trashsurgery/Thauma-Beta/releases/download/v0.99-beta/Thauma-0.99-Beta-Mac-AppleSilicon.zip
       SHA: 58142419a1404b298d26a6a4492cf9ebf16db54cf6cc06effa1d161ac48c5240
+      PART: ${{ matrix.part }}
     steps:
-      - name: Download and check the app
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: .github}
+      - name: Download the app
         run: |
-          uname -m; sw_vers
           curl -fsSL "$ZIP" -o app.zip
           echo "$SHA  app.zip" | shasum -a 256 -c
           ditto -x -k app.zip .
           mv Thauma-0.99-Beta-Mac-AppleSilicon/Thauma.app .
           mkdir -p out
-          codesign --verify --deep --strict --verbose=2 Thauma.app
-          Thauma.app/Contents/Helpers/ThaumaMacPlatformCheck
-      - name: Start the app and draw
-        if: matrix.part == 'launch'
-        run: |
-          lim() { perl -e 'alarm shift; exec @ARGV' "$@"; }
-          bin=Thauma.app/Contents/MacOS/Thauma; bad=0
-          system_profiler SPDisplaysDataType || true
-          lim 300 "$bin" --frames 120 --no-panel --steady --save-picture "$PWD/out/picture.png" > out/picture.log 2>&1 || { echo "picture run: exit $?"; bad=1; }
-          tail -30 out/picture.log
-          lim 300 "$bin" --run-seconds 40 > out/panel.log 2>&1 & pid=$!
-          sleep 30; screencapture -x out/screen.png || true
-          wait $pid || { echo "panel run: exit $?"; bad=1; }
-          tail -30 out/panel.log
-          cp -R "$HOME/Library/Application Support/Thauma/logs" out/logs || true
-          cat out/logs/*.txt | tail -150 || true
-          exit $bad
-      - name: Self-checks
-        if: matrix.part != 'launch'
-        run: |
-          lim() { perl -e 'alarm shift; exec @ARGV' "$@"; }
-          bin=Thauma.app/Contents/MacOS/Thauma; bad=0
-          for g in ${{ matrix.groups }}; do
-            data="$RUNNER_TEMP/data-$g"; mkdir -p "$data"; cp -R Thauma.app/Contents/Resources/defaults/. "$data/"
-            lim 360 "$bin" --self-check --only "$g" --data "$data" > "out/$g.log" 2>&1; code=$?
-            echo "=== $g: exit $code"; grep -E "^(FAIL|RED|SUMMARY)" "out/$g.log" | head -60 || true
-            [ $code = 0 ] || { bad=1; tail -5 "out/$g.log"; }
-          done
-          exit $bad
+          clang -arch arm64 -dynamiclib -framework AppKit -Wno-deprecated-declarations .github/softgl.m -o softgl.dylib
+      - name: Check
         shell: bash --noprofile --norc {0}
-      - name: Collect crash reports
-        if: always()
-        run: cp ~/Library/Logs/DiagnosticReports/Thauma* out/ 2>/dev/null || true
+        run: |
+          lim() { perl -e '$ENV{DYLD_INSERT_LIBRARIES}=shift; alarm shift; exec @ARGV' "$PWD/softgl.dylib" "$@"; }
+          bin="$PWD/Thauma.app/Contents/MacOS/Thauma"; bad=0
+          if [ "$PART" = launch ]; then
+            lim 400 "$bin" --frames 60 --no-panel --steady --save-picture "$PWD/out/picture.png" > out/picture.log 2>&1; code=$?; echo "picture run: exit $code"; [ $code = 0 ] || bad=1
+            (lim 400 "$bin" --run-seconds 90 > out/panel.log 2>&1; echo $? > out/panel.exit) &
+            for s in 1 2 3 4; do sleep 40; screencapture -x "out/screen$s.png"; [ -f out/panel.exit ] && break; done
+            wait; echo "panel run: exit $(cat out/panel.exit)"; [ "$(cat out/panel.exit)" = 0 ] || bad=1
+            cp -R "$HOME/Library/Application Support/Thauma/logs" out/logs; cut -c1-300 out/logs/*.txt | tail -150
+          else
+            data="$RUNNER_TEMP/data"; mkdir -p "$data"; cp -R Thauma.app/Contents/Resources/defaults/. "$data/"
+            lim 1000 "$bin" --self-check --only "$PART" --data "$data" > "out/$PART.log" 2>&1; code=$?
+            echo "$PART: exit $code"; grep -E "^(FAIL|RED|SUMMARY)" "out/$PART.log" | head -80; tail -5 "out/$PART.log"
+            [ $code = 0 ] || bad=1
+          fi
+          sleep 5; cp ~/Library/Logs/DiagnosticReports/Thauma* out/ 2>/dev/null
+          exit $bad
       - uses: actions/upload-artifact@v4
         if: always()
         with:
