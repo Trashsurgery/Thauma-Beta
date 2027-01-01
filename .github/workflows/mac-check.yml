@@ -1,4 +1,4 @@
-# Runs the published Mac build on GitHub's Apple Silicon Macs with the software renderer, and takes stacks where it stops.
+# Tests covering the whole screen on a Mac, before and after the fix.
 name: Mac check
 on:
   push:
@@ -6,40 +6,20 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
-    runs-on: macos-15
-    timeout-minutes: 8
+  cover:
     strategy:
       fail-fast: false
       matrix:
-        part: [small, normal, folders, fullscreen]
-    name: ${{ matrix.part }}
-    env:
-      PART: ${{ matrix.part }}
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: .github}
-      - name: Check
-        shell: bash --noprofile --norc {0}
-        run: |
-          curl -fsSL https://github.com/Trashsurgery/Thauma-Beta/releases/download/v0.99-beta/Thauma-0.99-Beta-Mac-AppleSilicon.zip -o app.zip
-          echo "58142419a1404b298d26a6a4492cf9ebf16db54cf6cc06effa1d161ac48c5240  app.zip" | shasum -a 256 -c || exit 1
-          ditto -x -k app.zip . ; mv Thauma-0.99-Beta-Mac-AppleSilicon/Thauma.app . ; mkdir -p out
-          clang -arch arm64 -dynamiclib -framework AppKit -framework OpenGL -Wno-deprecated-declarations .github/softgl.m -o softgl.dylib || exit 1
-          bin="$PWD/Thauma.app/Contents/MacOS/Thauma"; data="$RUNNER_TEMP/data"; mkdir -p "$data"; cp -R Thauma.app/Contents/Resources/defaults/. "$data/"
-          export LIB="$PWD/softgl.dylib"
-          stacks() { for s in 25 30 40; do sleep $s; sample Thauma 3 -file "out/sample-$s.txt" >/dev/null 2>&1; screencapture -x "out/at-$s.png"; done; }
-          case $PART in
-            small|normal)
-              if [ $PART = small ]; then grep -vE "^output_(width|height)=" "$data/thauma-settings.txt" > t; printf 'output_width=320\noutput_height=180\n' >> t; mv t "$data/thauma-settings.txt"; fi
-              stacks & DYLD_INSERT_LIBRARIES="$LIB" "$bin" --data "$data" --frames 5 --no-panel --steady --save-picture "$PWD/out/picture.png" > out/run.log 2>&1 & pid=$!
-              (sleep 200; kill $pid) 2>/dev/null & wait $pid; echo "exit $?"; cat out/run.log; cp -R "$data/logs" out/; cut -c1-250 out/logs/*.txt | tail -40;;
-            *)
-              [ $PART = folders ] && g=look-folders || g=midi
-              lldb --batch -o "env DYLD_INSERT_LIBRARIES=$LIB" -o run -k "thread backtrace all" -k quit -- "$bin" --self-check --only $g --data "$data" > out/run.log 2>&1 & pid=$!
-              (sleep 240; sample Thauma 3 -file out/sample.txt; killall Thauma) 2>/dev/null & wait $pid; echo "exit $?"
-              grep -vE "^PASS|^TIME" out/run.log | cut -c1-700 | tail -120;;
-          esac
+      - run: |
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install glfw >/dev/null 2>&1; mkdir -p out
+          clang++ -std=c++17 -Wno-deprecated-declarations .github/cover.mm -I"$(brew --prefix)/include" -L"$(brew --prefix)/lib" -lglfw -framework AppKit -o cover
+          ./cover
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "${{ matrix.part }}", path: out, retention-days: 7}
+        with: {name: "cover-${{ matrix.os }}", path: out, retention-days: 7}
