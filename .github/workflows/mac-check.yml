@@ -1,33 +1,60 @@
-# Short probe: what OpenGL do GitHub's Apple Silicon Macs offer, and does the test stand-in load into the app?
+# Runs the published Mac build on a real Apple Silicon Mac. It changes nothing in the repository or the release.
 name: Mac check
 on:
   push:
     branches: [mac-check]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  probe:
+  check:
+    runs-on: macos-15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15, macos-26]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+        part: [launch, looks, transitions, effects, trails, players, recording, recording-tools, midi, look-folders, stability, measures]
+    name: ${{ matrix.part }}
+    env:
+      ZIP: https://github.com/Trashsurgery/Thauma-Beta/releases/download/v0.99-beta/Thauma-0.99-Beta-Mac-AppleSilicon.zip
+      SHA: 58142419a1404b298d26a6a4492cf9ebf16db54cf6cc06effa1d161ac48c5240
+      PART: ${{ matrix.part }}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: .github}
-      - shell: bash --noprofile --norc {0}
+      - name: Download the app
         run: |
-          sw_vers; sysctl -n machdep.cpu.brand_string
-          curl -fsSL https://github.com/Trashsurgery/Thauma-Beta/releases/download/v0.99-beta/Thauma-0.99-Beta-Mac-AppleSilicon.zip -o app.zip
-          echo "58142419a1404b298d26a6a4492cf9ebf16db54cf6cc06effa1d161ac48c5240  app.zip" | shasum -a 256 -c || exit 1
+          curl -fsSL "$ZIP" -o app.zip
+          echo "$SHA  app.zip" | shasum -a 256 -c
           ditto -x -k app.zip .
-          clang -Wno-deprecated-declarations -framework AppKit -framework OpenGL .github/probe.m -o probe || exit 1
-          clang -arch arm64 -dynamiclib -framework AppKit -Wno-deprecated-declarations .github/softgl.m -o softgl.dylib || exit 1
-          echo "--- plain"; ./probe
-          echo "--- with the stand-in"; DYLD_INSERT_LIBRARIES="$PWD/softgl.dylib" ./probe | tail -1
-          app="$PWD/Thauma-0.99-Beta-Mac-AppleSilicon/Thauma.app"
-          codesign -dv "$app" 2>&1 | grep -i flags
-          echo "--- does it load into the app"
-          DYLD_PRINT_LIBRARIES=1 DYLD_INSERT_LIBRARIES="$PWD/softgl.dylib" perl -e 'alarm 10; exec @ARGV' "$app/Contents/MacOS/Thauma" --self-check --only nothing --data "$PWD/d" 2>&1 | grep -E "softgl|SUMMARY" | head
-          ls /System/Library/Frameworks/OpenGL.framework/Resources /System/Library/Frameworks/OpenGL.framework/Versions/A/Resources 2>/dev/null | sort -u
+          mv Thauma-0.99-Beta-Mac-AppleSilicon/Thauma.app .
+          mkdir -p out
+          clang -arch arm64 -dynamiclib -framework AppKit -framework OpenGL -Wno-deprecated-declarations .github/softgl.m -o softgl.dylib
+          clang -Wno-deprecated-declarations -framework AppKit -framework OpenGL .github/probe.m -o probe
+          DYLD_INSERT_LIBRARIES="$PWD/softgl.dylib" ./probe | tee probe.txt
+          grep -q "as GLFW asks: yes" probe.txt
+      - name: Check
+        shell: bash --noprofile --norc {0}
+        run: |
+          lim() { perl -e '$ENV{DYLD_INSERT_LIBRARIES}=shift; alarm shift; exec @ARGV' "$PWD/softgl.dylib" "$@"; }
+          bin="$PWD/Thauma.app/Contents/MacOS/Thauma"; bad=0
+          if [ "$PART" = launch ]; then
+            lim 400 "$bin" --frames 60 --no-panel --steady --save-picture "$PWD/out/picture.png" > out/picture.log 2>&1; code=$?; echo "picture run: exit $code"; [ $code = 0 ] || bad=1
+            (lim 400 "$bin" --run-seconds 90 > out/panel.log 2>&1; echo $? > out/panel.exit) &
+            for s in 1 2 3 4; do sleep 40; screencapture -x "out/screen$s.png"; [ -f out/panel.exit ] && break; done
+            wait; echo "panel run: exit $(cat out/panel.exit)"; [ "$(cat out/panel.exit)" = 0 ] || bad=1
+            cp -R "$HOME/Library/Application Support/Thauma/logs" out/logs; cut -c1-300 out/logs/*.txt | tail -150
+          else
+            data="$RUNNER_TEMP/data"; mkdir -p "$data"; cp -R Thauma.app/Contents/Resources/defaults/. "$data/"
+            lim 1000 "$bin" --self-check --only "$PART" --data "$data" > "out/$PART.log" 2>&1; code=$?
+            echo "$PART: exit $code"; grep -E "^(FAIL|RED|SUMMARY)" "out/$PART.log" | head -80; tail -5 "out/$PART.log"
+            [ $code = 0 ] || bad=1
+          fi
+          sleep 5; cp ~/Library/Logs/DiagnosticReports/Thauma* out/ 2>/dev/null
+          exit $bad
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.part }}
+          path: out
+          retention-days: 7
