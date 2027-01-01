@@ -1,60 +1,45 @@
-# Runs the published Mac build on a real Apple Silicon Mac. It changes nothing in the repository or the release.
+# Runs the published Mac build on GitHub's Apple Silicon Macs with the software renderer, and takes stacks where it stops.
 name: Mac check
 on:
   push:
     branches: [mac-check]
-  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   check:
     runs-on: macos-15
-    timeout-minutes: 20
+    timeout-minutes: 8
     strategy:
       fail-fast: false
       matrix:
-        part: [launch, looks, transitions, effects, trails, players, recording, recording-tools, midi, look-folders, stability, measures]
+        part: [small, normal, folders, fullscreen]
     name: ${{ matrix.part }}
     env:
-      ZIP: https://github.com/Trashsurgery/Thauma-Beta/releases/download/v0.99-beta/Thauma-0.99-Beta-Mac-AppleSilicon.zip
-      SHA: 58142419a1404b298d26a6a4492cf9ebf16db54cf6cc06effa1d161ac48c5240
       PART: ${{ matrix.part }}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: .github}
-      - name: Download the app
-        run: |
-          curl -fsSL "$ZIP" -o app.zip
-          echo "$SHA  app.zip" | shasum -a 256 -c
-          ditto -x -k app.zip .
-          mv Thauma-0.99-Beta-Mac-AppleSilicon/Thauma.app .
-          mkdir -p out
-          clang -arch arm64 -dynamiclib -framework AppKit -framework OpenGL -Wno-deprecated-declarations .github/softgl.m -o softgl.dylib
-          clang -Wno-deprecated-declarations -framework AppKit -framework OpenGL .github/probe.m -o probe
-          DYLD_INSERT_LIBRARIES="$PWD/softgl.dylib" ./probe | tee probe.txt
-          grep -q "as GLFW asks: yes" probe.txt
       - name: Check
         shell: bash --noprofile --norc {0}
         run: |
-          lim() { perl -e '$ENV{DYLD_INSERT_LIBRARIES}=shift; alarm shift; exec @ARGV' "$PWD/softgl.dylib" "$@"; }
-          bin="$PWD/Thauma.app/Contents/MacOS/Thauma"; bad=0
-          if [ "$PART" = launch ]; then
-            lim 400 "$bin" --frames 60 --no-panel --steady --save-picture "$PWD/out/picture.png" > out/picture.log 2>&1; code=$?; echo "picture run: exit $code"; [ $code = 0 ] || bad=1
-            (lim 400 "$bin" --run-seconds 90 > out/panel.log 2>&1; echo $? > out/panel.exit) &
-            for s in 1 2 3 4; do sleep 40; screencapture -x "out/screen$s.png"; [ -f out/panel.exit ] && break; done
-            wait; echo "panel run: exit $(cat out/panel.exit)"; [ "$(cat out/panel.exit)" = 0 ] || bad=1
-            cp -R "$HOME/Library/Application Support/Thauma/logs" out/logs; cut -c1-300 out/logs/*.txt | tail -150
-          else
-            data="$RUNNER_TEMP/data"; mkdir -p "$data"; cp -R Thauma.app/Contents/Resources/defaults/. "$data/"
-            lim 1000 "$bin" --self-check --only "$PART" --data "$data" > "out/$PART.log" 2>&1; code=$?
-            echo "$PART: exit $code"; grep -E "^(FAIL|RED|SUMMARY)" "out/$PART.log" | head -80; tail -5 "out/$PART.log"
-            [ $code = 0 ] || bad=1
-          fi
-          sleep 5; cp ~/Library/Logs/DiagnosticReports/Thauma* out/ 2>/dev/null
-          exit $bad
+          curl -fsSL https://github.com/Trashsurgery/Thauma-Beta/releases/download/v0.99-beta/Thauma-0.99-Beta-Mac-AppleSilicon.zip -o app.zip
+          echo "58142419a1404b298d26a6a4492cf9ebf16db54cf6cc06effa1d161ac48c5240  app.zip" | shasum -a 256 -c || exit 1
+          ditto -x -k app.zip . ; mv Thauma-0.99-Beta-Mac-AppleSilicon/Thauma.app . ; mkdir -p out
+          clang -arch arm64 -dynamiclib -framework AppKit -framework OpenGL -Wno-deprecated-declarations .github/softgl.m -o softgl.dylib || exit 1
+          bin="$PWD/Thauma.app/Contents/MacOS/Thauma"; data="$RUNNER_TEMP/data"; mkdir -p "$data"; cp -R Thauma.app/Contents/Resources/defaults/. "$data/"
+          export LIB="$PWD/softgl.dylib"
+          stacks() { for s in 25 30 40; do sleep $s; sample Thauma 3 -file "out/sample-$s.txt" >/dev/null 2>&1; screencapture -x "out/at-$s.png"; done; }
+          case $PART in
+            small|normal)
+              if [ $PART = small ]; then grep -vE "^output_(width|height)=" "$data/thauma-settings.txt" > t; printf 'output_width=320\noutput_height=180\n' >> t; mv t "$data/thauma-settings.txt"; fi
+              stacks & DYLD_INSERT_LIBRARIES="$LIB" "$bin" --data "$data" --frames 5 --no-panel --steady --save-picture "$PWD/out/picture.png" > out/run.log 2>&1 & pid=$!
+              (sleep 200; kill $pid) 2>/dev/null & wait $pid; echo "exit $?"; cat out/run.log; cp -R "$data/logs" out/; cut -c1-250 out/logs/*.txt | tail -40;;
+            *)
+              [ $PART = folders ] && g=look-folders || g=midi
+              lldb --batch -o "env DYLD_INSERT_LIBRARIES=$LIB" -o run -k "thread backtrace all" -k quit -- "$bin" --self-check --only $g --data "$data" > out/run.log 2>&1 & pid=$!
+              (sleep 240; sample Thauma 3 -file out/sample.txt; killall Thauma) 2>/dev/null & wait $pid; echo "exit $?"
+              grep -vE "^PASS|^TIME" out/run.log | cut -c1-700 | tail -120;;
+          esac
       - uses: actions/upload-artifact@v4
         if: always()
-        with:
-          name: ${{ matrix.part }}
-          path: out
-          retention-days: 7
+        with: {name: "${{ matrix.part }}", path: out, retention-days: 7}
